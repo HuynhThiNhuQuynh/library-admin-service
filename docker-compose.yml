@@ -1,0 +1,21 @@
+# MySQL 8.4 cho AdminDB (tùy chọn). Dùng: docker compose up -d  rồi  npm run db:init
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: admindb-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'   # chỉ dùng cho máy phát triển
+      MYSQL_ROOT_HOST: '%'
+    command: ['--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci', '--default-time-zone=+00:00']
+    ports:
+      - '3306:3306'
+    volumes:
+      - admindb-data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  admindb-data:

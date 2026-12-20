@@ -1,18 +1,27 @@
 {
   "name": "library-admin-service",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "private": true,
+  "description": "Admin Service & Analytics - backend quản trị tài khoản, gói thành viên FREE/VIP và Dashboard thư viện (Node.js + Express + TypeScript + MySQL)",
+  "workspaces": [
+    "backend",
+    "mock-services"
+  ],
+  "engines": {
+    "node": ">=20.11"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.6",
-    "express": "^5.2.1"
+  "scripts": {
+    "dev": "concurrently -k -n mock,api -c blue,green \"npm:dev:mock\" \"npm:dev:api\"",
+    "dev:nodb": "concurrently -k -n mock,api -c blue,green \"npm:dev:mock\" \"npm run dev:preview -w backend\"",
+    "dev:mock": "npm run dev -w mock-services",
+    "dev:api": "npm run dev -w backend",
+    "db:init": "npm run db:init -w backend",
+    "build": "npm run build -w backend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w mock-services",
+    "test": "npm run test -w backend",
+    "setup": "node scripts/setup.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
   }
 }
