@@ -1,4 +1,13 @@
-node_modules/
+node_modules
+dist
 .env
-backend/node_modules/
-backend/.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Bí mật: khóa riêng RSA và khóa nội bộ không đưa vào repo (hợp đồng co_che_xac_thuc mục 10.2)
+*-private.pem
+*.key
+# Ngoại lệ: khóa RSA dev CHỈ để chạy test/preview (không dùng cho production)
+!backend/test/fixtures/dev-user-access-private.pem
