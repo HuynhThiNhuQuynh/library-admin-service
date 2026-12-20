@@ -30,8 +30,8 @@ import {
 const PORT = Number(process.env.PORT ?? 4100);
 // Khóa RS256 do User Service giữ (ký JWT) và public key để introspection verify (hợp đồng co_che_xac_thuc).
 const readPem = (p: string) => readFileSync(isAbsolute(p) ? p : resolve(process.cwd(), p), 'utf8');
-const PRIVATE_KEY = readPem(process.env.JWT_PRIVATE_KEY_PATH ?? '../backend/test/fixtures/dev-user-access-private.pem');
-const PUBLIC_KEY = readPem(process.env.JWT_PUBLIC_KEY_PATH ?? '../backend/test/fixtures/dev-user-access-public.pem');
+const PRIVATE_KEY = readPem(process.env.JWT_PRIVATE_KEY_PATH ?? 'test/fixtures/dev-user-access-private.pem');
+const PUBLIC_KEY = readPem(process.env.JWT_PUBLIC_KEY_PATH ?? 'test/fixtures/dev-user-access-public.pem');
 const JWT_ISSUER = process.env.JWT_ISSUER ?? 'urn:library:user-service';
 const JWT_AUDIENCE = process.env.JWT_AUDIENCE ?? 'library-api';
 const JWT_KID = process.env.JWT_KID ?? 'user-access-v1';
