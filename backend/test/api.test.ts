@@ -82,7 +82,7 @@ const login = async (username: string, password: string) => {
 const setChaos = (body: object) => mockApi('/__mock/chaos', { method: 'POST', body: JSON.stringify(body) });
 
 beforeAll(async () => {
-  mock = spawn(process.execPath, ['--import', 'tsx', '../mock-services/src/index.ts'], {
+  mock = spawn(process.execPath, ['--import', 'tsx', 'test/mock-upstreams/index.ts'], {
     env: {
       ...process.env,
       PORT: '4199',
